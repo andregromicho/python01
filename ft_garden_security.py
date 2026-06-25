@@ -3,7 +3,7 @@ class Plant:
         self._name = name.capitalize()
         if height < 0:
             print("Error, height can't be negative")
-            self._height = 0
+            self._height = 0.0
         else:
             self._height = height
         if current_age < 0:
@@ -39,25 +39,28 @@ class Plant:
         else:
             self._current_age = new_age
             print(f"Age updated: {new_age} days old")
-    
+
     def get_height(self) -> float:
-        return(self._height)
-    
+        return (self._height)
+
     def get_age(self) -> int:
-        return(self._current_age)
-        
+        return (self._current_age)
+
 
 if __name__ == "__main__":
     print("=== Garden Security System ===")
     rose = Plant("rose", 15, 10)
-    print(f"Plant Created: ", end="")
+    print("Plant Created: ", end="")
     rose.show()
+    print()
 
     rose.set_height(25)
     rose.set_age(30)
+    print()
 
     rose.set_height(-10)
     rose.set_age(-10)
+    print()
 
-    print(f"Current state:", end="")
+    print("Current state:", end="")
     rose.show()
