@@ -1,25 +1,41 @@
 class Plant:
+    class Stats:
+        def __init__(self):
+            self.grow_calls = 0
+            self.age_calls = 0
+            self.show_calls = 0
     def __init__(self, name: str, height: float, current_age: int):
         self.name = name.capitalize()
         self.height = height
         self.current_age = current_age
+        self.stats = self.Stats()
 
     def grow(self, growth: float):
         self.height = self.height + growth
+        self.stats.grow_calls += 1
 
     def age(self, aged: int):
         self.current_age = self.current_age + aged
+        self.stats.age_calls += 1
 
     def show(self):
         print(
             f"{self.name}: {round(self.height, 2)}cm, "
             f"{self.current_age} days old"
         )
+        self.stats.show_calls += 1
+
+    @staticmethod
+    def is_older_than_year(current_age: int) -> bool:
+        return current_age > 365
+    
+    @classmethod
+    def create_anonymous(cls) -> Plant
+        return cls(""Unknown plant", 0.0, 0)
     
 class Flower(Plant):
     def __init__(self, name: str, height: float, current_age: int, color: str):
         super().__init__(name, height, current_age)
-
         self.color = color
         self.bloomed = False
 
@@ -33,6 +49,17 @@ class Flower(Plant):
             print("Rose has not bloomed yet")
         elif self.bloomed == True:
             print("Rose is blooming beautifully!")
+
+class Seed(Flower)
+    def __init__(self, name: str, height: float, current_age: int, color: str):
+        super().__init__(name, height, current_age, color)
+        self.seeds = 0
+
+    def show(self):
+        super().show()
+        if self.bloomed:
+            self.seeds = 42
+        print(f"Seeds: {self.seeds}")
 
 class Tree(Plant):
     def __init__(self, name: str, height: float, current_age: int, trunk_diameter: float):
